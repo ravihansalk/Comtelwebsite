@@ -387,12 +387,13 @@ function useOnScreen(ref) {
   return visible;
 }
 
-function Reveal({ children, className = "", as: Tag = "div", delay = 0 }) {
+function Reveal({ children, className = "", as: Tag = "div", delay = 0, id }) {
   const ref = useRef(null);
   const visible = useOnScreen(ref);
   return (
     <Tag
       ref={ref}
+      id={id}
       className={`cmt-reveal ${visible ? "is-visible" : ""} ${className}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
@@ -580,6 +581,8 @@ function SectionHead({ num, label, title, intro, light = false, center = false }
 /* ---------- Page ---------- */
 function ComtelSite() {
   const [navOpen, setNavOpen] = useState(false);
+  const [subOpen, setSubOpen] = useState(false);
+  const [dropHidden, setDropHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -589,7 +592,12 @@ function ComtelSite() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const closeNav = () => setNavOpen(false);
+  const closeNav = () => {
+    setNavOpen(false);
+    setSubOpen(false);
+    setDropHidden(true);
+    if (document.activeElement) document.activeElement.blur();
+  };
 
   return (
     <div className="cmt-site">
@@ -618,11 +626,39 @@ function ComtelSite() {
           <Logo />
 
           <nav className={`cmt-nav__links ${navOpen ? "is-open" : ""}`} aria-label="Primary">
-            <a href="#services" onClick={closeNav}>Services</a>
-            <a href="#security" onClick={closeNav}>Security</a>
-            <a href="#why" onClick={closeNav}>Why Comtel</a>
-            <a href="#process" onClick={closeNav}>How We Work</a>
-            <a href="#partners" onClick={closeNav}>Partners</a>
+            <div
+              className={`cmt-nav__item cmt-nav__item--drop ${subOpen ? "is-sub-open" : ""} ${dropHidden ? "is-closed" : ""}`}
+              onMouseLeave={() => setDropHidden(false)}
+            >
+              <a href="#services" className="cmt-nav__link" onClick={closeNav}>
+                Services <svg className="cmt-nav__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </a>
+              <button
+                type="button"
+                className="cmt-nav__subtoggle"
+                aria-label="Show services"
+                aria-expanded={subOpen}
+                onClick={() => { setDropHidden(false); setSubOpen((o) => !o); }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              <div className="cmt-nav__dropdown">
+                <div className="cmt-nav__dropgrid">
+                  {SERVICES.map((s) => (
+                    <a key={s.id} href={`#svc-${s.id}`} className="cmt-nav__subitem" onClick={closeNav}>
+                      <span className="cmt-nav__subicon"><Icon name={s.icon} size={18} /></span>
+                      <span>{s.title}</span>
+                    </a>
+                  ))}
+                </div>
+                <a href="#services" className="cmt-nav__suball" onClick={closeNav}>
+                  View all services <Icon name="arrow" size={15} />
+                </a>
+              </div>
+            </div>
+            <a href="#why" className="cmt-nav__link" onClick={closeNav}>Why Us</a>
+            <a href="#process" className="cmt-nav__link" onClick={closeNav}>How We Work</a>
+            <a href="#contact" className="cmt-nav__link" onClick={closeNav}>Contact</a>
             <a href="#contact" onClick={closeNav} className="cmt-nav__mobile-cta">Book a free consult</a>
           </nav>
 
@@ -824,7 +860,7 @@ function ComtelSite() {
 
           <div className="cmt-services">
             {SERVICES.map((s, i) => (
-              <Reveal key={s.id} className="cmt-svc" delay={(i % 4) * 70}>
+              <Reveal key={s.id} id={`svc-${s.id}`} className="cmt-svc" delay={(i % 4) * 70}>
                 <div className="cmt-svc__media">
                   <img
                     src={SERVICE_PHOTOS[s.id][0]}
@@ -1137,7 +1173,7 @@ const CSS = `
 .cmt-site *, .cmt-site *::before, .cmt-site *::after { box-sizing: border-box; }
 .cmt-site img { max-width: 100%; display: block; }
 .cmt-site a { color: inherit; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scroll-behavior: smooth; scroll-padding-top: 116px; }
 body { margin: 0; }
 
 .cmt-container { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
@@ -1198,17 +1234,57 @@ a.cmt-topbar__item:hover { color: #fff; }
 .cmt-logo--light .cmt-logo__word { color: #fff; }
 .cmt-logo--light .cmt-logo__tagline { color: var(--cyan); }
 
-.cmt-nav__links { display: flex; gap: 30px; }
-.cmt-nav__links a {
+.cmt-nav__links { display: flex; align-items: center; gap: 34px; }
+.cmt-nav__link {
   position: relative; color: var(--slate); text-decoration: none; white-space: nowrap;
   font-family: var(--head); font-weight: 600; font-size: 15px; padding: 6px 0;
 }
-.cmt-nav__links a::after {
+.cmt-nav__link::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
   background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
 }
-.cmt-nav__links a:hover { color: var(--blue); }
-.cmt-nav__links a:hover::after { transform: scaleX(1); }
+.cmt-nav__link { display: inline-flex; align-items: center; gap: 6px; }
+.cmt-nav__link:hover, .cmt-nav__item--drop:hover > .cmt-nav__link { color: var(--blue); }
+.cmt-nav__link:hover::after, .cmt-nav__item--drop:hover > .cmt-nav__link::after { transform: scaleX(1); }
+.cmt-nav__chev { transition: transform .25s ease; }
+.cmt-nav__item--drop:hover .cmt-nav__chev, .cmt-nav__item--drop:focus-within .cmt-nav__chev { transform: rotate(180deg); }
+.cmt-nav__item { position: relative; }
+.cmt-nav__subtoggle { display: none; }
+.cmt-nav__dropdown {
+  position: absolute; top: 100%; left: 50%; z-index: 90;
+  width: 560px; padding: 18px; margin-top: 22px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(10,27,63,.18);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 10px);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+.cmt-nav__dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -24px; height: 24px; }
+.cmt-nav__dropdown::after {
+  content: ''; position: absolute; top: -7px; left: 50%; width: 12px; height: 12px;
+  background: #fff; border-left: 1px solid var(--line); border-top: 1px solid var(--line);
+  transform: translateX(-50%) rotate(45deg);
+}
+.cmt-nav__item--drop:hover .cmt-nav__dropdown,
+.cmt-nav__item--drop:focus-within .cmt-nav__dropdown { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.cmt-nav__item--drop.is-closed .cmt-nav__dropdown { opacity: 0; visibility: hidden; transform: translate(-50%, 10px); }
+.cmt-nav__dropgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.cmt-nav__subitem {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+  text-decoration: none; color: var(--slate); font-family: var(--head); font-weight: 600; font-size: 14px; line-height: 1.25;
+  transition: background .18s ease, color .18s ease;
+}
+.cmt-nav__subitem:hover { background: var(--bg-alt); color: var(--blue); }
+.cmt-nav__subicon {
+  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0;
+  background: rgba(30,91,255,.08); color: var(--blue); transition: background .18s ease, color .18s ease;
+}
+.cmt-nav__subitem:hover .cmt-nav__subicon { background: var(--blue); color: #fff; }
+.cmt-nav__suball {
+  display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 12px;
+  border-top: 1px solid var(--line); text-decoration: none;
+  font-family: var(--head); font-weight: 700; font-size: 14px; color: var(--red);
+}
+.cmt-nav__suball:hover { color: var(--red-dark); }
 .cmt-nav__mobile-cta { display: none; }
 
 .cmt-nav__actions { display: flex; align-items: center; gap: 20px; }
@@ -1693,8 +1769,26 @@ a.cmt-contact:hover { background: rgba(10,27,63,.8); border-color: rgba(95,214,2
     padding: 8px 28px 24px; display: none;
   }
   .cmt-nav__links.is-open { display: flex; }
-  .cmt-nav__links a { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .cmt-nav__links a::after { display: none; }
+  .cmt-nav__links { align-items: stretch; }
+  .cmt-nav__link { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cmt-nav__link::after { display: none; }
+  .cmt-nav__chev { display: none; }
+  .cmt-nav__item--drop { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
+  .cmt-nav__item--drop > .cmt-nav__link { flex: 1; border-bottom: 0; }
+  .cmt-nav__subtoggle {
+    display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px;
+    background: var(--bg-alt); color: var(--slate); cursor: pointer; transition: transform .25s ease;
+  }
+  .cmt-nav__item--drop.is-sub-open .cmt-nav__subtoggle { transform: rotate(180deg); }
+  .cmt-nav__dropdown {
+    position: static; width: 100%; margin: 0 0 10px; padding: 4px 0 0; transform: none; box-shadow: none; border: 0;
+    display: none; opacity: 1; visibility: visible;
+  }
+  .cmt-nav__dropdown::before, .cmt-nav__dropdown::after { display: none; }
+  .cmt-nav__item--drop:hover .cmt-nav__dropdown, .cmt-nav__item--drop:focus-within .cmt-nav__dropdown { transform: none; }
+  .cmt-nav__item--drop.is-sub-open .cmt-nav__dropdown { display: block; opacity: 1; visibility: visible; transform: none; }
+  .cmt-nav__dropgrid { grid-template-columns: 1fr; }
+  .cmt-nav__suball { justify-content: flex-start; padding: 12px; }
   .cmt-nav__mobile-cta { display: block; margin-top: 16px; text-align: center; background: var(--red); color: #fff !important; border-radius: 10px; border-bottom: 0 !important; }
   .cmt-cta__cards { grid-template-columns: 1fr; margin-top: 40px; }
   .cmt-cta__top { grid-template-columns: 1fr; gap: 48px; }
