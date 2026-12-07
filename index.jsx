@@ -196,8 +196,8 @@ const SERVICES = [
     id: "voice",
     icon: "phone",
     title: "Business Communications",
-    body: "Modern voice and collaboration that keeps your team reachable, wherever they work.",
-    items: ["VoIP Phone Systems", "PABX Solutions", "SIP Trunk Services", "Auto Attendant (IVR)"],
+    body: "Cloud and on-premise phone systems from Avaya, Cisco Webex, 3CX and Yeastar, with Yealink handsets.",
+    items: ["Avaya Cloud & On-Premise", "Cisco Webex Calling", "3CX Cloud & On-Premise", "Yeastar & Yealink Solutions"],
   },
   {
     id: "cctv",
@@ -248,6 +248,50 @@ const CABLING_POINTS = [
   "Network installation & certification",
   "Wi-Fi infrastructure & upgrades",
   "Network testing & support",
+];
+
+const VOICE_PLATFORMS = [
+  {
+    id: "avaya",
+    name: "Avaya",
+    logo: "./images/partner-avaya.png",
+    tags: ["Cloud", "On-premise"],
+    body: "Enterprise-grade business communications from Avaya, hosted in the cloud or installed on your premises.",
+    points: ["Cloud or on-premise deployment", "Desk phones, softphones & mobile", "Upgrade from legacy PABX"],
+  },
+  {
+    id: "webex",
+    name: "Cisco Webex",
+    logo: "./images/partner-cisco.png",
+    wordmark: "Webex",
+    tags: ["Cloud"],
+    body: "Calling, meetings and messaging in one secure Cisco cloud platform for hybrid teams.",
+    points: ["Webex Calling", "Webex Meetings & messaging", "Webex devices & meeting rooms"],
+  },
+  {
+    id: "3cx",
+    name: "3CX",
+    logo: "./images/partner-3cx.png",
+    tags: ["Cloud", "On-premise"],
+    body: "A flexible software phone system with powerful apps, hosted for you or running on your own server.",
+    points: ["Hosted or on-premise PBX", "Mobile, desktop & web apps", "SIP trunk integration"],
+  },
+  {
+    id: "yeastar",
+    name: "Yeastar",
+    wordmark: "Yeastar",
+    tags: ["Cloud", "On-premise"],
+    body: "Easy-to-manage IP phone systems for small and growing businesses, in the cloud or on an appliance.",
+    points: ["P-Series phone systems", "Cloud & appliance editions", "Linkus unified communications apps"],
+  },
+  {
+    id: "yealink",
+    name: "Yealink",
+    logo: "./images/partner-yealink.png",
+    tags: ["Devices"],
+    body: "Reliable IP desk phones, DECT cordless handsets and video conferencing devices for every desk and room.",
+    points: ["IP desk & DECT phones", "Headsets", "Video conferencing devices"],
+  },
 ];
 
 const SECURITY_TILES = [
@@ -927,6 +971,64 @@ export default function ComtelSite() {
         </div>
       </section>
 
+      {/* FEATURE: VOICE PLATFORMS */}
+      <section id="voice" className="cmt-voice">
+        <div className="cmt-container">
+          <div className="cmt-split-head">
+            <Reveal className="cmt-head">
+              <p className="cmt-eyebrow">
+                <span className="cmt-eyebrow__sep" aria-hidden="true" />
+                Voice &amp; unified communications
+              </p>
+              <h2 className="cmt-h2">Business phone systems, in the cloud or on-premise.</h2>
+            </Reveal>
+            <Reveal className="cmt-split-head__aside">
+              <p>
+                We design, install and support voice solutions from the world's
+                leading platforms, so you get the right fit for your team, your
+                budget and your existing setup.
+              </p>
+              <a href="#contact" className="cmt-link">Talk to a voice specialist <Icon name="arrow" size={16} /></a>
+            </Reveal>
+          </div>
+
+          <div className="cmt-voice__grid">
+            {VOICE_PLATFORMS.map((v, i) => (
+              <Reveal key={v.id} className="cmt-voice__card" delay={(i % 3) * 80}>
+                <div className="cmt-voice__brand">
+                  {v.logo && <img src={v.logo} alt={v.name} loading="lazy" />}
+                  {v.wordmark && <span className="cmt-voice__wordmark">{v.wordmark}</span>}
+                </div>
+                <h3>{v.name}</h3>
+                <div className="cmt-voice__tags">
+                  {v.tags.map((t) => (
+                    <span key={t} className={`cmt-voice__tag cmt-voice__tag--${t.toLowerCase().replace(/[^a-z]/g, "")}`}>{t}</span>
+                  ))}
+                </div>
+                <p>{v.body}</p>
+                <ul>
+                  {v.points.map((p) => (
+                    <li key={p}><Icon name="check" size={14} />{p}</li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+
+            <Reveal className="cmt-voice__card cmt-voice__card--cta" delay={160}>
+              <span className="cmt-voice__cta-icon"><Icon name="headset" size={26} /></span>
+              <h3>Not sure which platform fits?</h3>
+              <p>
+                Tell us how your team works. We'll compare cloud and on-premise
+                options and recommend the right system, with no obligation.
+              </p>
+              <a href="#contact" className="cmt-btn cmt-btn--red">
+                Get voice advice <Icon name="arrow" size={16} />
+              </a>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* 03 WHY */}
       <section id="why" className="cmt-section cmt-why">
         <div className="cmt-container">
@@ -1530,6 +1632,58 @@ a.cmt-topbar__item:hover { color: #fff; }
 }
 .cmt-security__live i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 4px rgba(255,77,77,.25); animation: cmt-blink 1.4s ease-in-out infinite; }
 
+/* Voice platforms */
+.cmt-voice { padding: clamp(72px, 9vw, 112px) 0; background: var(--bg-alt); }
+.cmt-voice__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cmt-voice__card {
+  position: relative; display: flex; flex-direction: column;
+  padding: 28px 26px; border-radius: var(--radius); background: #fff;
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.cmt-voice__card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--blue), var(--red)); transform: scaleY(0); transform-origin: top; transition: transform .35s ease;
+}
+.cmt-voice__card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: rgba(30,91,255,.25); }
+.cmt-voice__card:hover::before { transform: scaleY(1); }
+.cmt-voice__brand {
+  height: 64px; display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+.cmt-voice__brand img { max-height: 40px; max-width: 150px; width: auto; object-fit: contain; }
+.cmt-voice__wordmark {
+  font-family: var(--head); font-weight: 800; font-size: 26px; letter-spacing: -.02em; color: var(--navy);
+}
+.cmt-voice__brand img + .cmt-voice__wordmark { padding-left: 12px; border-left: 1px solid var(--line); color: var(--blue); }
+.cmt-voice__card h3 { font-family: var(--head); font-weight: 700; font-size: 20px; color: var(--navy); margin: 0 0 10px; }
+.cmt-voice__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.cmt-voice__tag {
+  display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: .03em;
+}
+.cmt-voice__tag--cloud { background: rgba(30,91,255,.1); color: var(--blue); }
+.cmt-voice__tag--onpremise { background: rgba(204,51,51,.1); color: var(--red); }
+.cmt-voice__tag--devices { background: rgba(51,73,92,.1); color: var(--slate); }
+.cmt-voice__card p { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
+.cmt-voice__card ul { list-style: none; padding: 0; margin: auto 0 0; display: grid; gap: 8px; }
+.cmt-voice__card li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 500; color: var(--slate); }
+.cmt-voice__card li .cmt-icon { color: var(--blue); }
+.cmt-voice__card--cta {
+  color: #fff; border: 0; justify-content: center;
+  background:
+    radial-gradient(80% 80% at 100% 0%, rgba(95,214,245,.22), transparent 60%),
+    linear-gradient(150deg, #2c56a8 0%, #0F2A5E 60%, #0A1B3F 100%);
+}
+.cmt-voice__card--cta::before { display: none; }
+.cmt-voice__card--cta h3 { color: #fff; font-size: 21px; }
+.cmt-voice__card--cta p { color: rgba(234,242,255,.82); margin-bottom: 24px; }
+.cmt-voice__card--cta .cmt-btn { align-self: flex-start; }
+.cmt-voice__cta-icon {
+  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px;
+  background: rgba(255,255,255,.12); color: var(--cyan);
+}
+
 /* Services */
 .cmt-services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .cmt-svc {
@@ -1743,7 +1897,7 @@ a.cmt-contact:hover { background: rgba(10,27,63,.8); border-color: rgba(95,214,2
 @media (max-width: 1180px) {
   .cmt-nav__phone { display: none; }
   .cmt-nav__links { gap: 22px; }
-  .cmt-services, .cmt-numcards, .cmt-why__grid, .cmt-process { grid-template-columns: repeat(2, 1fr); }
+  .cmt-services, .cmt-numcards, .cmt-why__grid, .cmt-process, .cmt-voice__grid { grid-template-columns: repeat(2, 1fr); }
   .cmt-step:not(:last-child)::after { display: none; }
   .cmt-footer__top { grid-template-columns: 1fr 1fr; }
 }
@@ -1804,7 +1958,7 @@ a.cmt-contact:hover { background: rgba(10,27,63,.8); border-color: rgba(95,214,2
   .cmt-logo__mark { width: 46px; height: 46px; }
   .cmt-logo__word { font-size: 24px; }
   .cmt-logo__tagline { font-size: 9.5px; letter-spacing: .18em; }
-  .cmt-services, .cmt-numcards, .cmt-why__grid, .cmt-process { grid-template-columns: 1fr; }
+  .cmt-services, .cmt-numcards, .cmt-why__grid, .cmt-process, .cmt-voice__grid { grid-template-columns: 1fr; }
   .cmt-feature__list, .cmt-security__cols { grid-template-columns: 1fr; }
   .cmt-security__mosaic { grid-template-rows: repeat(3, 120px); gap: 10px; }
   .cmt-security__tile figcaption { font-size: 12.5px; left: 10px; bottom: 9px; }
