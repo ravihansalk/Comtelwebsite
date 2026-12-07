@@ -183,7 +183,7 @@ const SERVICES = [
     icon: "shield",
     title: "Cybersecurity",
     body: "Layered protection for your users, devices and network, from next-gen firewalls to endpoint security.",
-    items: ["Firewall & UTM", "Endpoint Protection", "Email & Web Security", "Security Assessments"],
+    items: ["Fortinet & Sophos Firewalls", "Endpoint Protection", "Email & Web Security", "Security Assessments"],
   },
   {
     id: "cloud",
@@ -217,8 +217,8 @@ const SERVICES = [
     id: "data",
     icon: "network",
     title: "Data & Network Infrastructure",
-    body: "Certified cabling, fibre and Wi-Fi built for performance today and room to grow tomorrow.",
-    items: ["Structured Cabling", "Fibre Optic Solutions", "Wi-Fi Infrastructure", "Network Testing & Certification"],
+    body: "Certified cabling, fibre, managed switching and enterprise Wi-Fi built for performance and room to grow.",
+    items: ["Structured Cabling & Fibre", "Managed Switches", "Enterprise Wi-Fi", "Network Testing & Certification"],
   },
   {
     id: "av",
@@ -291,6 +291,68 @@ const VOICE_PLATFORMS = [
     tags: ["Devices"],
     body: "Reliable IP desk phones, DECT cordless handsets and video conferencing devices for every desk and room.",
     points: ["IP desk & DECT phones", "Headsets", "Video conferencing devices"],
+  },
+];
+
+const NETWORK_CATEGORIES = [
+  {
+    id: "wireless",
+    icon: "network",
+    title: "Wireless",
+    body: "Fast, secure Wi-Fi with full coverage across offices, warehouses, retail and multi-site businesses.",
+    points: [
+      "Wireless site surveys & heat mapping",
+      "Wi-Fi 6 / 6E access point design & installation",
+      "Secure staff and guest networks",
+      "Point-to-point wireless links between buildings",
+      "Cloud-managed Wi-Fi with central monitoring",
+    ],
+    brands: [
+      { name: "Grandstream", logo: "./images/partner-grandstream.png" },
+      { name: "Cisco", logo: "./images/partner-cisco.png" },
+      { name: "Aruba" },
+      { name: "Ubiquiti" },
+    ],
+  },
+  {
+    id: "firewall",
+    icon: "shield",
+    title: "Firewall",
+    body: "Next-generation firewalls that protect your network, users and remote workers from modern threats.",
+    points: [
+      "Firewall supply, setup & policy configuration",
+      "Secure VPN for remote staff and branch offices",
+      "Web filtering, intrusion prevention & anti-malware",
+      "SD-WAN and multi-site connectivity",
+      "Firmware updates, licence renewals & monitoring",
+    ],
+    brands: [
+      { name: "Fortinet / FortiGate", logo: "./images/partner-fortinet.png" },
+      { name: "Sophos" },
+    ],
+  },
+  {
+    id: "switching",
+    icon: "layers",
+    title: "Managed Switches",
+    body: "Reliable managed switching that powers and connects every device on your network.",
+    points: [
+      "Layer 2 & Layer 3 managed switches",
+      "PoE / PoE+ for phones, cameras & access points",
+      "VLAN design to separate voice, data & CCTV",
+      "Network racks, patching & labelling",
+      "Upgrades, replacements & ongoing support",
+    ],
+    brands: [
+      { name: "Cisco", logo: "./images/partner-cisco.png" },
+      { name: "HP", logo: "./images/partner-hpe.png" },
+      { name: "Aruba" },
+      { name: "Grandstream", logo: "./images/partner-grandstream.png" },
+      { name: "Ubiquiti" },
+      { name: "TP-Link" },
+      { name: "D-Link" },
+      { name: "Extreme Networks" },
+    ],
   },
 ];
 
@@ -1029,6 +1091,56 @@ export default function ComtelSite() {
         </div>
       </section>
 
+      {/* FEATURE: NETWORK PLATFORMS */}
+      <section id="network" className="cmt-netp">
+        <div className="cmt-container">
+          <div className="cmt-split-head">
+            <Reveal className="cmt-head">
+              <p className="cmt-eyebrow">
+                <span className="cmt-eyebrow__sep" aria-hidden="true" />
+                Networking &amp; security
+              </p>
+              <h2 className="cmt-h2">Wireless, firewalls and switching from brands you trust.</h2>
+            </Reveal>
+            <Reveal className="cmt-split-head__aside">
+              <p>
+                We supply, configure and support network equipment from leading
+                vendors, choosing the right hardware for your site, users and budget.
+              </p>
+              <a href="#contact" className="cmt-link">Talk to a network specialist <Icon name="arrow" size={16} /></a>
+            </Reveal>
+          </div>
+
+          <div className="cmt-netp__grid">
+            {NETWORK_CATEGORIES.map((c, i) => (
+              <Reveal key={c.id} className="cmt-netp__card" delay={i * 80}>
+                <div className="cmt-netp__top">
+                  <span className="cmt-netp__icon"><Icon name={c.icon} size={24} /></span>
+                  <div>
+                    <h3>{c.title}</h3>
+                    <span className="cmt-netp__count">{c.brands.length} brands</span>
+                  </div>
+                </div>
+                <p>{c.body}</p>
+                <ul className="cmt-netp__points">
+                  {c.points.map((p) => (
+                    <li key={p}><Icon name="check" size={14} />{p}</li>
+                  ))}
+                </ul>
+                <p className="cmt-netp__label">Brands we supply &amp; support</p>
+                <ul className="cmt-netp__brands">
+                  {c.brands.map((b) => (
+                    <li key={b.name} className={b.logo ? "has-logo" : ""}>
+                      {b.logo ? <img src={b.logo} alt={b.name} title={b.name} loading="lazy" /> : <span>{b.name}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 03 WHY */}
       <section id="why" className="cmt-section cmt-why">
         <div className="cmt-container">
@@ -1632,6 +1744,47 @@ a.cmt-topbar__item:hover { color: #fff; }
 }
 .cmt-security__live i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 4px rgba(255,77,77,.25); animation: cmt-blink 1.4s ease-in-out infinite; }
 
+/* Network platforms */
+.cmt-netp { padding: clamp(72px, 9vw, 112px) 0; background: #fff; }
+.cmt-netp__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+.cmt-netp__card {
+  position: relative; display: flex; flex-direction: column; height: 100%; padding: 30px 26px; border-radius: var(--radius); background: #fff;
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm); overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.cmt-netp__card::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--red));
+}
+.cmt-netp__card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: rgba(30,91,255,.25); }
+.cmt-netp__top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.cmt-netp__icon {
+  width: 52px; height: 52px; flex: none; border-radius: 14px; display: grid; place-items: center;
+  color: #fff; background: linear-gradient(140deg, var(--blue), var(--navy-2));
+  box-shadow: 0 8px 20px rgba(30,91,255,.25);
+}
+.cmt-netp__card h3 { font-family: var(--head); font-weight: 700; font-size: 21px; color: var(--navy); margin: 0; }
+.cmt-netp__count { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+.cmt-netp__card > p { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
+.cmt-netp__points { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 9px; }
+.cmt-netp__points li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; font-weight: 500; color: var(--slate); line-height: 1.4; }
+.cmt-netp__points li .cmt-icon { color: var(--blue); flex: none; margin-top: 3px; }
+.cmt-netp__label {
+  margin: auto 0 12px !important; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 12px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy) !important;
+}
+.cmt-netp__brands { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 64px; gap: 10px; min-height: calc(64px * 4 + 10px * 3); align-content: start; }
+.cmt-netp__brands li {
+  height: 64px; display: grid; place-items: center; padding: 8px 12px; text-align: center; overflow: hidden;
+  border-radius: 12px; background: #fff; border: 1px solid var(--line);
+  transition: border-color .25s ease, background .25s ease;
+}
+.cmt-netp__brands li:hover { border-color: rgba(30,91,255,.35); box-shadow: 0 6px 16px rgba(10,27,63,.08); }
+.cmt-netp__brands img { max-height: 46px; max-width: 100%; transform: scale(1.35); width: auto; object-fit: contain; }
+.cmt-netp__brands span { font-family: var(--head); font-weight: 800; font-size: 17px; letter-spacing: -.01em; color: var(--navy); line-height: 1.15; }
+
+@media (max-width: 980px) { .cmt-netp__brands { min-height: 0; } .cmt-netp__card { height: auto; } }
+
 /* Voice platforms */
 .cmt-voice { padding: clamp(72px, 9vw, 112px) 0; background: var(--bg-alt); }
 .cmt-voice__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -1897,7 +2050,7 @@ a.cmt-contact:hover { background: rgba(10,27,63,.8); border-color: rgba(95,214,2
 @media (max-width: 1180px) {
   .cmt-nav__phone { display: none; }
   .cmt-nav__links { gap: 22px; }
-  .cmt-services, .cmt-numcards, .cmt-why__grid, .cmt-process, .cmt-voice__grid { grid-template-columns: repeat(2, 1fr); }
+  .cmt-services, .cmt-numcards, .cmt-why__grid, .cmt-process, .cmt-voice__grid, .cmt-netp__grid { grid-template-columns: repeat(2, 1fr); }
   .cmt-step:not(:last-child)::after { display: none; }
   .cmt-footer__top { grid-template-columns: 1fr 1fr; }
 }
@@ -1958,7 +2111,7 @@ a.cmt-contact:hover { background: rgba(10,27,63,.8); border-color: rgba(95,214,2
   .cmt-logo__mark { width: 46px; height: 46px; }
   .cmt-logo__word { font-size: 24px; }
   .cmt-logo__tagline { font-size: 9.5px; letter-spacing: .18em; }
-  .cmt-services, .cmt-numcards, .cmt-why__grid, .cmt-process, .cmt-voice__grid { grid-template-columns: 1fr; }
+  .cmt-services, .cmt-numcards, .cmt-why__grid, .cmt-process, .cmt-voice__grid, .cmt-netp__grid { grid-template-columns: 1fr; }
   .cmt-feature__list, .cmt-security__cols { grid-template-columns: 1fr; }
   .cmt-security__mosaic { grid-template-rows: repeat(3, 120px); gap: 10px; }
   .cmt-security__tile figcaption { font-size: 12.5px; left: 10px; bottom: 9px; }
