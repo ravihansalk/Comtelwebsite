@@ -16,6 +16,8 @@ import React, { useEffect, useRef, useState } from "react";
 
 const PHONE = "+64 274 738 706";
 const PHONE_HREF = "tel:+64274738706";
+const OFFICE_PHONE = "09 972 4227";
+const OFFICE_PHONE_HREF = "tel:+6499724227";
 const EMAIL = "info@comtelnz.co.nz";
 const ADDRESS = "8/23 Springs Road, East Tamaki, Auckland 2013";
 
@@ -702,6 +704,9 @@ export default function ComtelSite() {
             <a href={`mailto:${EMAIL}`} className="cmt-topbar__item">
               <Icon name="mail" size={15} /> {EMAIL}
             </a>
+            <a href={OFFICE_PHONE_HREF} className="cmt-topbar__item">
+              <Icon name="phone" size={15} /> {OFFICE_PHONE}
+            </a>
             <a href={PHONE_HREF} className="cmt-topbar__item">
               <Icon name="phone" size={15} /> {PHONE}
             </a>
@@ -1279,10 +1284,14 @@ export default function ComtelSite() {
               <span className="cmt-contact__icon"><Icon name="mail" size={22} /></span>
               <span><small>Email us</small>{EMAIL}</span>
             </a>
-            <a className="cmt-contact" href={PHONE_HREF}>
+            <div className="cmt-contact">
               <span className="cmt-contact__icon"><Icon name="phone" size={22} /></span>
-              <span><small>Call us 24/7</small>{PHONE}</span>
-            </a>
+              <span>
+                <small>Call us</small>
+                <a className="cmt-contact__num" href={OFFICE_PHONE_HREF}>{OFFICE_PHONE} <em>Office</em></a>
+                <a className="cmt-contact__num" href={PHONE_HREF}>{PHONE} <em>24/7 mobile</em></a>
+              </span>
+            </div>
             <div className="cmt-contact">
               <span className="cmt-contact__icon"><Icon name="pin" size={22} /></span>
               <span><small>Visit us</small>{ADDRESS}</span>
@@ -1330,7 +1339,8 @@ export default function ComtelSite() {
             <h4>Get in touch</h4>
             <div className="cmt-footer__contact">
               <a href={`mailto:${EMAIL}`}><Icon name="mail" size={16} />{EMAIL}</a>
-              <a href={PHONE_HREF}><Icon name="phone" size={16} />{PHONE}</a>
+              <a href={OFFICE_PHONE_HREF}><Icon name="phone" size={16} />{OFFICE_PHONE} (Office)</a>
+              <a href={PHONE_HREF}><Icon name="phone" size={16} />{PHONE} (24/7)</a>
               <span><Icon name="pin" size={16} />{ADDRESS}</span>
             </div>
           </div>
@@ -2011,6 +2021,9 @@ a.cmt-topbar__item:hover { color: #fff; }
   transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
 a.cmt-contact:hover { background: rgba(10,27,63,.8); border-color: rgba(95,214,245,.5); transform: translateY(-3px); }
+.cmt-contact__num { display: block; color: inherit; text-decoration: none; transition: color .2s ease; }
+.cmt-contact__num:hover { color: var(--cyan); }
+.cmt-contact__num em { font-style: normal; font-size: 12px; font-weight: 600; color: rgba(234,242,255,.6); margin-left: 6px; }
 .cmt-contact small { display: block; font-weight: 500; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); margin-bottom: 2px; }
 .cmt-contact__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--blue); flex-shrink: 0; }
 
